@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Visitors who ask their device for less motion get still versions of the animations
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     // Find the terminal text area and its wrapper
     const terminalLine = document.querySelector('.terminal-line');
     const terminalText = document.querySelector('.terminal-text');
@@ -42,8 +45,12 @@ document.addEventListener('DOMContentLoaded', () => {
             tick();
         };
 
-        // Cycle through the available terminal phrases continuously
+        // Cycle through the available terminal phrases until the visitor takes over the prompt
         const runCycle = () => {
+            if (terminalLine.hidden) {
+                return;
+            }
+
             const phrase = phrases[index].trim();
             index = (index + 1) % phrases.length;
 
@@ -54,15 +61,19 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
 
-        typeText(phrases[0].trim(), () => {
-            window.setTimeout(runCycle, 1200);
-        });
+        if (reduceMotion.matches) {
+            terminalText.textContent = phrases[0].trim();
+        } else {
+            index = 1 % phrases.length;
+            typeText(phrases[0].trim(), () => {
+                window.setTimeout(runCycle, 1200);
+            });
+        }
     }
 
     // Closing the terminal shrinks it away, scrolls on to the next section, then puts it back for the way up
     const terminalWindow = document.querySelector('.terminal-window');
     const terminalClose = document.querySelector('.terminal-button.is-close');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (terminalWindow && terminalClose) {
         terminalClose.addEventListener('click', (event) => {
             if (reduceMotion.matches) {
@@ -76,6 +87,135 @@ document.addEventListener('DOMContentLoaded', () => {
                 history.replaceState(null, '', terminalClose.getAttribute('href'));
                 window.setTimeout(() => terminalWindow.classList.remove('is-closing'), 1000);
             }, 250);
+        });
+    }
+
+    // Working prompt: visitors can type commands to look around the site
+    const terminalBody = document.querySelector('.terminal-body');
+    const terminalLog = document.querySelector('.terminal-log');
+    const terminalForm = document.querySelector('.terminal-form');
+    const terminalInput = document.querySelector('.terminal-input');
+    const terminalStart = document.querySelector('.terminal-start');
+    if (terminalBody && terminalLine && terminalLog && terminalForm && terminalInput && terminalStart) {
+        const pageText = (root, selector) => root.querySelector(selector)?.textContent.trim() || '';
+        const typed = [];
+        let typedIndex = 0;
+
+        const print = (text, className) => {
+            const line = document.createElement('p');
+            line.className = className;
+            // textContent, never innerHTML, so nothing a visitor types can run as code
+            line.textContent = text;
+            terminalLog.append(line);
+        };
+
+        const goTo = (id) => () => {
+            terminalInput.blur();
+            document.getElementById(id)?.scrollIntoView();
+            return `Opening ${id}...`;
+        };
+
+        const openLink = (name, selector) => () => {
+            const link = document.querySelector(selector);
+            if (!link) {
+                return `${name} is not available.`;
+            }
+            window.open(link.href, '_blank', 'noopener,noreferrer');
+            return `Opening ${name} in a new tab...`;
+        };
+
+        // Job and certification answers are read from the page, so they always match it
+        const commands = {
+            help: () => [
+                'whoami       who I am and what I do',
+                'jobs         where I have worked',
+                'certs        my certifications',
+                'linkedin     message me',
+                'github       see this site\'s code',
+                'clear, exit  tidy up, or close the terminal',
+                'Sections:    experience, about, photos, contact',
+            ].join('\n'),
+            whoami: () => `Morgan Lang\n${pageText(document, '.role.is-current h4')}\n${pageText(document, '.role.is-current .role-org')}`,
+            jobs: () => Array.from(document.querySelectorAll('.role-timeline .role'))
+                .map((role) => `${pageText(role, '.role-date')}\n  ${pageText(role, 'h4')}, ${pageText(role, '.role-org')}`)
+                .join('\n'),
+            certs: () => Array.from(document.querySelectorAll('.certification-slide'))
+                .map((cert) => `${pageText(cert, '.badge-code')}  ${pageText(cert, 'h4')}`)
+                .join('\n'),
+            experience: goTo('experience'),
+            about: goTo('about'),
+            photos: goTo('photos'),
+            contact: goTo('contact'),
+            linkedin: openLink('LinkedIn', '.contact-link[href*="linkedin.com"]'),
+            github: openLink('GitHub', '.contact-link[href*="github.com"]'),
+            clear: () => {
+                terminalLog.replaceChildren();
+                return '';
+            },
+            exit: () => {
+                terminalInput.blur();
+                terminalClose?.click();
+                return 'logout';
+            },
+            ls: () => 'experience  about  photos  contact',
+            sudo: () => 'visitor is not in the sudoers file. This incident will be reported.',
+        };
+
+        // Swap the typed-out phrases for the real prompt
+        const startPrompt = () => {
+            if (terminalForm.hidden) {
+                terminalLine.hidden = true;
+                terminalStart.hidden = true;
+                terminalLog.hidden = false;
+                terminalForm.hidden = false;
+            }
+            terminalInput.focus({ preventScroll: true });
+        };
+
+        terminalStart.hidden = false;
+        terminalStart.addEventListener('click', startPrompt);
+
+        // Clicking anywhere in the window works too, unless the visitor is selecting text to copy
+        terminalBody.addEventListener('click', () => {
+            if (!window.getSelection()?.toString()) {
+                startPrompt();
+            }
+        });
+
+        terminalForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const entry = terminalInput.value.trim();
+            terminalInput.value = '';
+            if (!entry) {
+                return;
+            }
+
+            typed.push(entry);
+            typedIndex = typed.length;
+            print(`~ $ ${entry}`, 'terminal-entry');
+
+            const name = entry.toLowerCase().split(/\s+/)[0];
+            const reply = Object.hasOwn(commands, name)
+                ? commands[name]()
+                : `${name}: command not found. Type help to see what works.`;
+            if (reply) {
+                print(reply, 'terminal-reply');
+            }
+            terminalLog.scrollTop = terminalLog.scrollHeight;
+
+            // Keep the prompt on screen on short displays, unless the command has moved on to another section
+            if (document.activeElement === terminalInput) {
+                terminalForm.scrollIntoView({ block: 'nearest' });
+            }
+        });
+
+        // Up and down arrows step back through earlier commands
+        terminalInput.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+                event.preventDefault();
+                typedIndex = Math.min(Math.max(typedIndex + (event.key === 'ArrowUp' ? -1 : 1), 0), typed.length);
+                terminalInput.value = typed[typedIndex] || '';
+            }
         });
     }
 
@@ -188,15 +328,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Manage the certification carousel so it can be controlled by buttons, dots, arrows, and autoplay
+    // Manage the certification carousel so it can be controlled by buttons, dots and arrow keys, with autoplay that can be paused
     const certificationCarousel = document.querySelector('.certification-carousel');
     if (certificationCarousel) {
         const slides = Array.from(certificationCarousel.querySelectorAll('.certification-slide'));
         const prevButton = document.querySelector('.certification-nav.is-prev');
         const nextButton = document.querySelector('.certification-nav.is-next');
+        const toggleButton = document.querySelector('.certification-nav.is-toggle');
         const dotsContainer = document.querySelector('.certification-dots');
         let currentIndex = 0;
         let autoplayTimer = null;
+        // Visitors who ask for less motion start with the carousel paused, but can still press play
+        let isPaused = reduceMotion.matches;
 
         // Show the selected slide and update the active dot state, while keeping the neighbouring cards in the background
         const updateCarousel = () => {
@@ -218,18 +361,27 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
+        // Advance every 7 seconds unless paused; each call starts the wait again from zero
+        const restartAutoplay = () => {
+            window.clearInterval(autoplayTimer);
+            if (!isPaused) {
+                autoplayTimer = window.setInterval(() => showSlide(currentIndex + 1), 7000);
+            }
+        };
+
         // Move to the requested slide while wrapping around at the ends
         const showSlide = (index) => {
             currentIndex = (index + slides.length) % slides.length;
             updateCarousel();
+            restartAutoplay();
         };
 
-        // Restart the auto-advancing timer after any manual interaction so the carousel feels continuous
-        const startAutoplay = () => {
-            window.clearInterval(autoplayTimer);
-            autoplayTimer = window.setInterval(() => {
-                showSlide(currentIndex + 1);
-            }, 7000);
+        // Keep the pause/play button's icon and label in step with the carousel
+        const setPaused = (paused) => {
+            isPaused = paused;
+            toggleButton?.classList.toggle('is-paused', paused);
+            toggleButton?.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} certification slideshow`);
+            restartAutoplay();
         };
 
         if (slides.length > 1) {
@@ -241,7 +393,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     dot.setAttribute('aria-label', `Show certification ${index + 1}`);
                     dot.addEventListener('click', () => {
                         showSlide(index);
-                        startAutoplay();
                     });
                     dotsContainer.appendChild(dot);
                 });
@@ -249,34 +400,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
             prevButton?.addEventListener('click', () => {
                 showSlide(currentIndex - 1);
-                startAutoplay();
             });
 
             nextButton?.addEventListener('click', () => {
                 showSlide(currentIndex + 1);
-                startAutoplay();
             });
 
-            document.addEventListener('keydown', (event) => {
-                // Leave the arrow keys to the photo viewer while it is open
-                if (document.querySelector('dialog[open]')) {
-                    return;
-                }
+            toggleButton?.addEventListener('click', () => setPaused(!isPaused));
+            setPaused(isPaused);
 
+            // Arrow keys only work while one of the carousel's own buttons has focus
+            document.querySelector('.certification-controls')?.addEventListener('keydown', (event) => {
                 if (event.key === 'ArrowLeft') {
                     event.preventDefault();
                     showSlide(currentIndex - 1);
-                    startAutoplay();
                 }
 
                 if (event.key === 'ArrowRight') {
                     event.preventDefault();
                     showSlide(currentIndex + 1);
-                    startAutoplay();
                 }
             });
-
-            startAutoplay();
         }
 
         updateCarousel();

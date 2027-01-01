@@ -5,12 +5,27 @@
         <title>Morgan Lang | Infrastructure, Cloud & DevSecOps</title>
         <meta content="width=device-width, initial-scale=1.0" name="viewport">
         <meta name="keywords" content="Morgan Lang, infrastructure engineer, virtualisation engineer, VMware, VCF, ESXi, Azure, AWS, DevSecOps, cloud infrastructure">
-        <meta name="description" content="Morgan Lang - Infrastructure Engineer specialising in VMware, Azure and AWS, delivering resilient, secure enterprise cloud platforms.">
+        <meta name="description" content="Morgan Lang - Senior Infrastructure Engineer building and deploying resilient VMware, Azure and AWS platforms with automation and infrastructure as code.">
         <meta name="theme-color" content="#1b2638">
+        <link rel="canonical" href="https://morgan-lang.tech/">
+        <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <!-- Title, text and image shown when the site is shared on LinkedIn, Teams and so on -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="morgan-lang.tech">
+        <meta property="og:url" content="https://morgan-lang.tech/">
+        <meta property="og:title" content="Morgan Lang | Infrastructure, Cloud &amp; DevSecOps">
+        <meta property="og:description" content="Building resilient cloud and virtualisation platforms with automation and infrastructure as code.">
+        <meta property="og:image" content="https://morgan-lang.tech/images/social-preview.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Morgan Lang, Infrastructure, Cloud and DevSecOps, in a terminal window over a sunset in Aberystwyth">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <!-- The two fonts used on the first screen, fetched early so the text does not jump -->
+        <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
         <link href="css/style.css" rel="stylesheet">
         <script src="js/page-transition.js" defer></script>
     </head>
@@ -62,21 +77,32 @@
                     <div class="terminal-body">
                         <p class="terminal-command" aria-hidden="true"><span class="terminal-prompt">~ $</span>whoami</p>
                         <h1 class="terminal-name">Morgan Lang</h1>
-                        <p class="terminal-output">Engineering resilient systems across virtualisation and cloud.</p>
-                        <p class="terminal-line" data-words=",Infinitely Curious,Built on vSphere,Perpetually Provisioning,From ESXi to Cloud,Problem Solver">
+                        <p class="terminal-output">Building resilient cloud and virtualisation platforms with automation and infrastructure as code.</p>
+                        <p class="terminal-line" data-words="Infinitely Curious,Built on vSphere,Perpetually Provisioning,From ESXi to Cloud,Problem Solver">
                             <span class="terminal-prompt" aria-hidden="true">~ $</span>
                             <span class="terminal-text"></span>
                             <span class="terminal-cursor" aria-hidden="true"></span>
                         </p>
+                        <!-- Working prompt: the script shows the button, which swaps the typed-out phrases for a real command line -->
+                        <div class="terminal-log" role="log" aria-label="Terminal output" tabindex="0" hidden></div>
+                        <form class="terminal-form" hidden>
+                            <span class="terminal-prompt" aria-hidden="true">~ $</span>
+                            <input class="terminal-input" type="text" aria-label="Terminal command" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" maxlength="80">
+                        </form>
+                        <button class="terminal-start" type="button" hidden>Try it: click here and type “help”</button>
                     </div>
                 </div>
+                <!-- Arrow to the next section -->
+                <a href="#experience" class="section-next" aria-label="Go to the Experience section">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </a>
             </section>
 
             <!-- Experience: summary, then separate panels for jobs, certifications and education -->
             <section id="experience" class="page-section section-experience">
                 <div class="section-intro">
                     <h2>Experience built on enterprise infrastructure and cloud.</h2>
-                    <p>I design and operate resilient, secure virtualisation and cloud platforms across VMware, AWS and Azure. For over five years I have supported large-scale environments and delivered stable infrastructure services.</p>
+                    <p>I build and automate secure, resilient platforms across VMware, Azure and AWS, from enterprise virtualisation to Windows 365 Cloud PCs.</p>
                 </div>
 
                 <!-- Work experience panel containing current and previous roles -->
@@ -87,11 +113,13 @@
                     <div class="role-timeline">
                         <div class="role is-current">
                             <div class="role-header">
-                                <h4>Senior Infrastructure Engineer – DevSecOps</h4>
+                                <h4>Senior Infrastructure Engineer – Build &amp; Deploy</h4>
                                 <p class="role-date">Oct 2026 – present</p>
                             </div>
                             <p class="role-org">Office for National Statistics</p>
+                            <p class="role-summary">Delivering virtual desktop and cloud platforms, with a focus on automation.</p>
                             <ul>
+                                <li>Leading the deployment of Windows 365 Cloud PCs</li>
                                 <li>Building and maintaining infrastructure as code for platform deployments</li>
                                 <li>Developing CI/CD pipelines to automate infrastructure changes</li>
                                 <li>Bringing automation and DevOps practices into infrastructure delivery</li>
@@ -104,11 +132,12 @@
                                 <p class="role-date">Jun 2024 – Oct 2026</p>
                             </div>
                             <p class="role-org">Office for National Statistics</p>
-                            <p>Leading platform work across ONS's enterprise VMware estate, supporting cloud initiatives.</p>
+                            <p class="role-summary">Led platform work across ONS’ enterprise VMware estate during a period of cloud transition.</p>
                             <ul>
                                 <li>Delivered an HCX migration from VMware Cloud on AWS to on-premises</li>
-                                <li>Focused on delivering cloud-native solutions and modernising infrastructure</li>
+                                <li>Implemented Azure Virtual Desktop (AVD)</li>
                                 <li>Contributed architectural input to VMware Cloud Foundation deployment</li>
+                                <li>Achieved VMware Certified Professional – VMware Cloud Foundation Administrator (VCP-VCF)</li>
                             </ul>
                         </div>
 
@@ -118,11 +147,12 @@
                                 <p class="role-date">Mar 2023 – Jun 2024</p>
                             </div>
                             <p class="role-org">Office for National Statistics</p>
-                            <p>Supported VMware platforms across vSphere, SDDC and Horizon VDI.</p>
+                            <p class="role-summary">Hands-on engineering for the platforms behind ONS’ servers and virtual desktops.</p>
                             <ul>
+                                <li>Supported VMware platforms across vSphere, SDDC and Horizon VDI</li>
                                 <li>Managed vCenters, ESXi hosts and production VMs</li>
                                 <li>Managed production Horizon VDI and supported core updates</li>
-                                <li>Helped implement MFA for Horizon and achieved VCTA-DCV and VCP-DCV</li>
+                                <li>Helped strengthen access security for virtual desktops, and achieved VCTA-DCV and VCP-DCV</li>
                             </ul>
                         </div>
 
@@ -132,10 +162,11 @@
                                 <p class="role-date">Sep 2021 – Mar 2023</p>
                             </div>
                             <p class="role-org">Rackspace Technology</p>
-                            <p>Supported client infrastructure across VMware and Azure.</p>
+                            <p class="role-summary">Kept customers’ managed platforms running as part of a 24x7 operations bridge, stepping in when issues arose.</p>
                             <ul>
-                                <li>Promoted from Support Technician to Systems Operations Administrator</li>
-                                <li>Resolved incidents across customer VMs, vCenters and Azure</li>
+                                <li>Handled a wide variety of high-pressure major incidents for customers</li>
+                                <li>Tracked down and fixed faults, from single VMs to vCenter and Azure</li>
+                                <li>Used proactive monitoring to catch problems early across VMware and Azure</li>
                                 <li>Earned AWS Certified Cloud Practitioner</li>
                             </ul>
                         </div>
@@ -188,6 +219,11 @@
                         <button class="certification-nav is-next" type="button" aria-label="Show next certification">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
                         </button>
+                        <!-- Shows a pause icon while the carousel is rotating and a play icon while it is paused -->
+                        <button class="certification-nav is-toggle" type="button" aria-label="Pause certification slideshow">
+                            <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+                            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l9 6-9 6z"/></svg>
+                        </button>
                     </nav>
                 </div>
 
@@ -231,32 +267,32 @@
                     <!--
                         One list item per photo. The thumbnail goes in images/gallery/thumbs and the
                         full-size copy in images/gallery/full, with the same file name in both:
-                        <li><a href="images/gallery/full/name.jpg" class="photo-link"><img src="images/gallery/thumbs/name.jpg" alt="What the photo shows" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/name.webp" class="photo-link"><img src="images/gallery/thumbs/name.webp" alt="What the photo shows" loading="lazy"></a></li>
                     -->
                     <ul class="photo-grid">
-                        <li><a href="images/gallery/full/krakow-main-square-at-night.jpg" class="photo-link"><img src="images/gallery/thumbs/krakow-main-square-at-night.jpg" alt="Kraków's Main Square at night, with St Mary's Basilica lit up" width="720" height="540" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/wieliczka-salt-mine-st-kinga-chapel.jpg" class="photo-link"><img src="images/gallery/thumbs/wieliczka-salt-mine-st-kinga-chapel.jpg" alt="St Kinga's Chapel, deep in the Wieliczka Salt Mine" width="720" height="540" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/wieliczka-salt-mine-chapel-altar.jpg" class="photo-link"><img src="images/gallery/thumbs/wieliczka-salt-mine-chapel-altar.jpg" alt="A chapel altar and chandelier carved from salt in the Wieliczka Salt Mine" width="720" height="540" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/wieliczka-salt-mine-salt-carving.jpg" class="photo-link"><img src="images/gallery/thumbs/wieliczka-salt-mine-salt-carving.jpg" alt="A relief carved into the salt walls of the Wieliczka Salt Mine" width="720" height="540" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/wieliczka-salt-mine-shaft-tower.jpg" class="photo-link"><img src="images/gallery/thumbs/wieliczka-salt-mine-shaft-tower.jpg" alt="The timber shaft tower and winding wheel inside the Wieliczka Salt Mine" width="540" height="720" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/nant-y-moch-valley.jpg" class="photo-link"><img src="images/gallery/thumbs/nant-y-moch-valley.jpg" alt="Green hills and a winding road in the valley near Nant-y-Moch" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/nant-y-moch-car-and-reservoir.jpg" class="photo-link"><img src="images/gallery/thumbs/nant-y-moch-car-and-reservoir.jpg" alt="My car parked above Nant-y-Moch reservoir" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/nant-y-moch-car-by-the-road.jpg" class="photo-link"><img src="images/gallery/thumbs/nant-y-moch-car-by-the-road.jpg" alt="My car on the mountain road by Nant-y-Moch" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/aberystwyth-seafront-and-constitution-hill.jpg" class="photo-link"><img src="images/gallery/thumbs/aberystwyth-seafront-and-constitution-hill.jpg" alt="Aberystwyth seafront and Constitution Hill under a blue sky" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/aberystwyth-seafront-at-dusk.jpg" class="photo-link"><img src="images/gallery/thumbs/aberystwyth-seafront-at-dusk.jpg" alt="Aberystwyth seafront at dusk" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/brussels-atomium.jpg" class="photo-link"><img src="images/gallery/thumbs/brussels-atomium.jpg" alt="The Atomium in Brussels" width="390" height="720" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/brussels-atomium-light-display.jpg" class="photo-link"><img src="images/gallery/thumbs/brussels-atomium-light-display.jpg" alt="A red light display inside the Atomium" width="720" height="350" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/brussels-mont-des-arts-gardens.jpg" class="photo-link"><img src="images/gallery/thumbs/brussels-mont-des-arts-gardens.jpg" alt="The Mont des Arts gardens, looking towards Brussels Town Hall" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/brussels-grand-place-town-hall.jpg" class="photo-link"><img src="images/gallery/thumbs/brussels-grand-place-town-hall.jpg" alt="Brussels Town Hall on the Grand-Place" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/gregynog-hall-front.jpg" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-front.jpg" alt="The black-and-white front of Gregynog Hall" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/gregynog-hall-from-the-lawn.jpg" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-from-the-lawn.jpg" alt="Gregynog Hall seen across the lawn" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/gregynog-hall-gardens.jpg" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-gardens.jpg" alt="The clipped hedges in Gregynog Hall's gardens" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/gregynog-hall-garden-statue.jpg" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-garden-statue.jpg" alt="A weathered statue in the gardens at Gregynog Hall" width="405" height="720" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/gregynog-hall-garden-statue-2.jpg" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-garden-statue-2.jpg" alt="Another of the garden statues at Gregynog Hall" width="405" height="720" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/gregynog-hall-library.jpg" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-library.jpg" alt="The library at Gregynog Hall" width="405" height="720" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/beach-stone-stack-at-sunset.jpg" class="photo-link"><img src="images/gallery/thumbs/beach-stone-stack-at-sunset.jpg" alt="A stack of stones on a pebble beach at sunset" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/beach-stone-stack-by-the-sea.jpg" class="photo-link"><img src="images/gallery/thumbs/beach-stone-stack-by-the-sea.jpg" alt="A stone stack on the beach, with the sun low over the sea" width="720" height="405" loading="lazy"></a></li>
-                        <li><a href="images/gallery/full/aberystwyth-harbour-light.jpg" class="photo-link"><img src="images/gallery/thumbs/aberystwyth-harbour-light.jpg" alt="Waves breaking by the harbour wall and its light" width="540" height="720" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/krakow-main-square-at-night.webp" class="photo-link"><img src="images/gallery/thumbs/krakow-main-square-at-night.webp" alt="Kraków's Main Square at night, with St Mary's Basilica lit up" width="720" height="540" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/wieliczka-salt-mine-st-kinga-chapel.webp" class="photo-link"><img src="images/gallery/thumbs/wieliczka-salt-mine-st-kinga-chapel.webp" alt="St Kinga's Chapel, deep in the Wieliczka Salt Mine" width="720" height="540" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/wieliczka-salt-mine-chapel-altar.webp" class="photo-link"><img src="images/gallery/thumbs/wieliczka-salt-mine-chapel-altar.webp" alt="A chapel altar and chandelier carved from salt in the Wieliczka Salt Mine" width="720" height="540" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/wieliczka-salt-mine-salt-carving.webp" class="photo-link"><img src="images/gallery/thumbs/wieliczka-salt-mine-salt-carving.webp" alt="A relief carved into the salt walls of the Wieliczka Salt Mine" width="720" height="540" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/wieliczka-salt-mine-shaft-tower.webp" class="photo-link"><img src="images/gallery/thumbs/wieliczka-salt-mine-shaft-tower.webp" alt="The timber shaft tower and winding wheel inside the Wieliczka Salt Mine" width="540" height="720" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/nant-y-moch-valley.webp" class="photo-link"><img src="images/gallery/thumbs/nant-y-moch-valley.webp" alt="Green hills and a winding road in the valley near Nant-y-Moch" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/nant-y-moch-car-and-reservoir.webp" class="photo-link"><img src="images/gallery/thumbs/nant-y-moch-car-and-reservoir.webp" alt="My car parked above Nant-y-Moch reservoir" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/nant-y-moch-car-by-the-road.webp" class="photo-link"><img src="images/gallery/thumbs/nant-y-moch-car-by-the-road.webp" alt="My car on the mountain road by Nant-y-Moch" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/aberystwyth-seafront-and-constitution-hill.webp" class="photo-link"><img src="images/gallery/thumbs/aberystwyth-seafront-and-constitution-hill.webp" alt="Aberystwyth seafront and Constitution Hill under a blue sky" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/aberystwyth-seafront-at-dusk.webp" class="photo-link"><img src="images/gallery/thumbs/aberystwyth-seafront-at-dusk.webp" alt="Aberystwyth seafront at dusk" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/brussels-atomium.webp" class="photo-link"><img src="images/gallery/thumbs/brussels-atomium.webp" alt="The Atomium in Brussels" width="390" height="720" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/brussels-atomium-light-display.webp" class="photo-link"><img src="images/gallery/thumbs/brussels-atomium-light-display.webp" alt="A red light display inside the Atomium" width="720" height="350" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/brussels-mont-des-arts-gardens.webp" class="photo-link"><img src="images/gallery/thumbs/brussels-mont-des-arts-gardens.webp" alt="The Mont des Arts gardens, looking towards Brussels Town Hall" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/brussels-grand-place-town-hall.webp" class="photo-link"><img src="images/gallery/thumbs/brussels-grand-place-town-hall.webp" alt="Brussels Town Hall on the Grand-Place" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/gregynog-hall-front.webp" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-front.webp" alt="The black-and-white front of Gregynog Hall" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/gregynog-hall-from-the-lawn.webp" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-from-the-lawn.webp" alt="Gregynog Hall seen across the lawn" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/gregynog-hall-gardens.webp" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-gardens.webp" alt="The clipped hedges in Gregynog Hall's gardens" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/gregynog-hall-garden-statue.webp" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-garden-statue.webp" alt="A weathered statue in the gardens at Gregynog Hall" width="405" height="720" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/gregynog-hall-garden-statue-2.webp" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-garden-statue-2.webp" alt="Another of the garden statues at Gregynog Hall" width="405" height="720" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/gregynog-hall-library.webp" class="photo-link"><img src="images/gallery/thumbs/gregynog-hall-library.webp" alt="The library at Gregynog Hall" width="405" height="720" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/beach-stone-stack-at-sunset.webp" class="photo-link"><img src="images/gallery/thumbs/beach-stone-stack-at-sunset.webp" alt="A stack of stones on a pebble beach at sunset" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/beach-stone-stack-by-the-sea.webp" class="photo-link"><img src="images/gallery/thumbs/beach-stone-stack-by-the-sea.webp" alt="A stone stack on the beach, with the sun low over the sea" width="720" height="405" loading="lazy"></a></li>
+                        <li><a href="images/gallery/full/aberystwyth-harbour-light.webp" class="photo-link"><img src="images/gallery/thumbs/aberystwyth-harbour-light.webp" alt="Waves breaking by the harbour wall and its light" width="540" height="720" loading="lazy"></a></li>
                     </ul>
                     <p class="photo-empty">Photos are on their way.</p>
                 </div>
@@ -270,22 +306,22 @@
             <section id="contact" class="page-section section-contact">
                 <div class="section-intro contact-panel">
                     <h2>Let’s connect.</h2>
-                    <p>Enjoyed the site? Reach out on LinkedIn or see what I’ve been building on GitHub – I’d love to hear from you.</p>
+                    <p>I’m always up for a conversation about interesting work in cloud, virtual desktops and automation. Cars, gaming and choirs count too.</p>
                     <div class="contact-links">
-                        <a href="https://uk.linkedin.com/in/morgan-lang" target="_blank" rel="noreferrer" class="contact-link">
+                        <a href="https://uk.linkedin.com/in/morgan-lang" target="_blank" rel="noreferrer" class="contact-link is-primary">
                             <svg viewBox="1 1 22 22" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 4.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
-                            LinkedIn
+                            Message me on LinkedIn
                         </a>
-                        <a href="https://github.com/MorganLang14" target="_blank" rel="noreferrer" class="contact-link">
+                        <a href="https://github.com/MorganLang14/morgan-lang.tech" target="_blank" rel="noreferrer" class="contact-link">
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-                            GitHub
+                            See this site’s code on GitHub
                         </a>
                     </div>
                 </div>
 
                 <!-- Site footer: copyright and photo notice, pinned to the bottom of the last section -->
                 <footer class="site-footer" role="contentinfo">
-                    <p>© 2026 Morgan Lang. All photographs are my own work. Please don’t reuse them without permission.</p>
+                    <p>© 2026–2027 Morgan Lang. All photographs are my own work. Please don’t reuse them without permission.</p>
                 </footer>
             </section>
         </main>
